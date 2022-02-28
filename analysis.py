@@ -100,6 +100,9 @@ if __name__ == "__main__":
         # Get sorted feature importance scores
         feat_impt_argsort = regr.feature_importances_.argsort()[::-1]
         feat_impt = regr.feature_importances_[feat_impt_argsort]
+        genes_mut = [gene+'_mut' for gene in analysis.genes_intersect_]
+        genes_expr = [gene+'_expr' for gene in analysis.genes_intersect_]
+        feature_names = np.concatenate([genes_mut,genes_expr])
         feat_impt_names = feature_names[feat_impt_argsort]
         gene_names = [gene.split("_")[0] for gene in feat_impt_names]
         feat_importance_df = pd.DataFrame({"feature importance":feat_impt}, index=gene_names).iloc[:50]
