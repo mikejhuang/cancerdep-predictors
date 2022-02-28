@@ -107,8 +107,7 @@ if __name__ == "__main__":
         print(feat_importance_df)
         
         # Generate cell-gene matrix with top important features
-        dep_mask = y_df.iloc[:,0] < -0.5
-        y_df.loc[dep_mask]
+        dep_mask = y < -0.5
         X_dep = X[dep_mask]
         X_dep = X_dep[:,feat_impt_argsort]
         
@@ -124,7 +123,7 @@ if __name__ == "__main__":
         plt.style.use("seaborn")
         for label in set(labels):
             plt.scatter(embedding[labels==label,0], embedding[labels==label,1], label=label)
-        plt.title("RhoA dependent cell-lines, PCA of top 50 features")
+        plt.title(f"{gene_name} dependent cell-lines, PCA of top 50 features")
         plt.xlabel("PCA-1")
         plt.ylabel("PCA-2")
         plt.legend()
