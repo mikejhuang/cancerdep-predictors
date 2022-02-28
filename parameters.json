@@ -2,7 +2,7 @@
 	"mutations_path": "CCLE_mutations.csv",
 	"gene_expr_path": "CCLE_expression.csv",
 	"depscores_path": "CRISPR_gene_effect.csv",
-	"gene_names": "['RhoA']",
+	"gene_names": "['RHOA']",
 	"num_top_features": 50,
 	"k_means_clusters": 3
 }
